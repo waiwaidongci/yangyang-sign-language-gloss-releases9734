@@ -1,0 +1,368 @@
+
+========================================================================
+STEP: 1 stage original East ledger (fixtures/campus-gloss-clips.json)
+ARGS: python3 -m service --db /workspace/state/lesson-week.sqlite3 stage-gloss-clips --input /workspace/fixtures/campus-gloss-clips.json
+UTC: 2026-12-07T21:58:10Z
+------------------------------------------------------------------------
+{"replayed":false,"result":{"accepted":2,"digest":"5cffa94819a094b0b669687f295ac34f89f629a0c20b65687bccfd06cac9ca39","packet":"first-issue","rejected":1,"source":"East practice film clips ledger 3"}}
+------------------------------------------------------------------------
+EXIT: 0
+
+========================================================================
+STEP: 2 publish initial index v1
+ARGS: python3 -m service --db /workspace/state/lesson-week.sqlite3 publish-gloss-index --json {"packet":"first-issue","expected_version":0,"reason":"East week ledger initial publication"}
+UTC: 2026-12-07T21:58:10Z
+------------------------------------------------------------------------
+{"replayed":false,"result":{"changes":{"inserted":2,"unchanged":0,"updated":0,"withdrawn":0},"packet":"first-issue","previous_version":0,"record_count":2,"restored_from":null,"version":1}}
+------------------------------------------------------------------------
+EXIT: 0
+
+========================================================================
+STEP: 3 locate the original East confirmed demo (old number neutral-turn) at v1
+ARGS: python3 -m service --db /workspace/state/lesson-week.sqlite3 locate-gloss-segment --input /workspace/task/inputs/locate-east-neutral.json
+UTC: 2026-12-07T21:58:10Z
+------------------------------------------------------------------------
+{"replayed":false,"result":{"alignment":{"movement_steps":3,"wildcards":0},"incident_sequence":0,"match_ids":["neutral-turn"],"matches":[{"clip":"beginner-sheet-3","end_ms":2870,"exact_cues":3,"expected_cues":3,"first_version":1,"id":"neutral-turn","labels":["greeting variation"],"movement":["outward","twist","hold"],"movement_cost":0,"place":"neutral","score":12,"shape":"flat","source_packet":"first-issue","start_ms":1160,"use":"course","variant":"east-campus","warnings":[]}],"outcome":"practice_segment_located","version":1,"withheld":[]}}
+------------------------------------------------------------------------
+EXIT: 0
+
+========================================================================
+STEP: 4 capture the original East query case at v1 (for historical replay)
+ARGS: python3 -m service --db /workspace/state/lesson-week.sqlite3 capture-learning-query --input /workspace/task/inputs/capture-original-case.json
+UTC: 2026-12-07T21:58:10Z
+------------------------------------------------------------------------
+{"replayed":false,"result":{"case":"east-demo-neutral-original","created":true,"incident_sequence":0,"outcome":"practice_segment_located","version":1}}
+------------------------------------------------------------------------
+EXIT: 0
+
+========================================================================
+STEP: 5 locate the other verified clip (side-turn) that can cover this week
+ARGS: python3 -m service --db /workspace/state/lesson-week.sqlite3 locate-gloss-segment --input /workspace/task/inputs/locate-backup-side.json
+UTC: 2026-12-07T21:58:10Z
+------------------------------------------------------------------------
+{"replayed":false,"result":{"alignment":{"movement_steps":2,"wildcards":0},"incident_sequence":0,"match_ids":["side-turn"],"matches":[{"clip":"west-reference-4","end_ms":2870,"exact_cues":3,"expected_cues":3,"first_version":1,"id":"side-turn","labels":["greeting variation"],"movement":["up","down"],"movement_cost":0,"place":"side","score":12,"shape":"flat","source_packet":"first-issue","start_ms":1160,"use":"course","variant":"west-campus","warnings":[]}],"outcome":"practice_segment_located","version":1,"withheld":[]}}
+------------------------------------------------------------------------
+EXIT: 0
+
+========================================================================
+STEP: 6 stage source correction packet (withdraw neutral-turn + put new number)
+ARGS: python3 -m service --db /workspace/state/lesson-week.sqlite3 stage-gloss-clips --input /workspace/task/inputs/correction-renumber.json
+UTC: 2026-12-07T21:58:10Z
+------------------------------------------------------------------------
+{"replayed":false,"result":{"accepted":2,"digest":"8880acb72b67d88bca42b6cbd159eec72a4e46325311addc704c5392133e521b","packet":"east-renumber-20261207","rejected":0,"source":"Correction 2026-12-07: East confirmed demo renumbered, content unchanged, old number withdrawn"}}
+------------------------------------------------------------------------
+EXIT: 0
+
+========================================================================
+STEP: 7 publish correction as v2
+ARGS: python3 -m service --db /workspace/state/lesson-week.sqlite3 publish-gloss-index --json {"packet":"east-renumber-20261207","expected_version":1,"reason":"Source correction: East confirmed demo renumbered, content unchanged"}
+UTC: 2026-12-07T21:58:10Z
+------------------------------------------------------------------------
+{"replayed":false,"result":{"changes":{"inserted":1,"unchanged":0,"updated":0,"withdrawn":1},"packet":"east-renumber-20261207","previous_version":1,"record_count":2,"restored_from":null,"version":2}}
+------------------------------------------------------------------------
+EXIT: 0
+
+========================================================================
+STEP: 8 publication difference v1 -> v2
+ARGS: python3 -m service --db /workspace/state/lesson-week.sqlite3 compare-publications --json {"previous":1,"version":2}
+UTC: 2026-12-07T21:58:10Z
+------------------------------------------------------------------------
+{"replayed":false,"result":{"difference":[{"operation":"inserted","record":"east-greeting-neutral-02"},{"operation":"withdrawn","record":"neutral-turn"}],"previous":1,"version":2}}
+------------------------------------------------------------------------
+EXIT: 0
+
+========================================================================
+STEP: 9 browse published records at historical v1 (old number still replayable)
+ARGS: python3 -m service --db /workspace/state/lesson-week.sqlite3 browse-publication --json {"version":1,"limit":20}
+UTC: 2026-12-07T21:58:10Z
+------------------------------------------------------------------------
+{"replayed":false,"result":{"next_after":null,"records":[{"clip":"beginner-sheet-3","end_ms":2870,"first_version":1,"id":"neutral-turn","labels":["greeting variation"],"movement":["outward","twist","hold"],"place":"neutral","shape":"flat","source_packet":"first-issue","start_ms":1160,"use":"course","variant":"east-campus"},{"clip":"west-reference-4","end_ms":2870,"first_version":1,"id":"side-turn","labels":["greeting variation"],"movement":["up","down"],"place":"side","shape":"flat","source_packet":"first-issue","start_ms":1160,"use":"course","variant":"west-campus"}],"version":1}}
+------------------------------------------------------------------------
+EXIT: 0
+
+========================================================================
+STEP: 10 browse published records at current head v2
+ARGS: python3 -m service --db /workspace/state/lesson-week.sqlite3 browse-publication --json {"version":2,"limit":20}
+UTC: 2026-12-07T21:58:10Z
+------------------------------------------------------------------------
+{"replayed":false,"result":{"next_after":null,"records":[{"clip":"beginner-sheet-3","end_ms":2870,"first_version":2,"id":"east-greeting-neutral-02","labels":["greeting variation"],"movement":["outward","twist","hold"],"place":"neutral","shape":"flat","source_packet":"east-renumber-20261207","start_ms":1160,"use":"course","variant":"east-campus"},{"clip":"west-reference-4","end_ms":2870,"first_version":1,"id":"side-turn","labels":["greeting variation"],"movement":["up","down"],"place":"side","shape":"flat","source_packet":"first-issue","start_ms":1160,"use":"course","variant":"west-campus"}],"version":2}}
+------------------------------------------------------------------------
+EXIT: 0
+
+========================================================================
+STEP: 11 locate East neutral query after renumber (expect new number, exact)
+ARGS: python3 -m service --db /workspace/state/lesson-week.sqlite3 locate-gloss-segment --input /workspace/task/inputs/locate-east-neutral.json
+UTC: 2026-12-07T21:58:10Z
+------------------------------------------------------------------------
+{"replayed":false,"result":{"alignment":{"movement_steps":3,"wildcards":0},"incident_sequence":0,"match_ids":["east-greeting-neutral-02"],"matches":[{"clip":"beginner-sheet-3","end_ms":2870,"exact_cues":3,"expected_cues":3,"first_version":2,"id":"east-greeting-neutral-02","labels":["greeting variation"],"movement":["outward","twist","hold"],"movement_cost":0,"place":"neutral","score":12,"shape":"flat","source_packet":"east-renumber-20261207","start_ms":1160,"use":"course","variant":"east-campus","warnings":[]}],"outcome":"practice_segment_located","version":2,"withheld":[]}}
+------------------------------------------------------------------------
+EXIT: 0
+
+========================================================================
+STEP: 12 replay captured original case (v1 view vs live v2)
+ARGS: python3 -m service --db /workspace/state/lesson-week.sqlite3 replay-observation --json {"case":"east-demo-neutral-original"}
+UTC: 2026-12-07T21:58:10Z
+------------------------------------------------------------------------
+{"replayed":false,"result":{"case":"east-demo-neutral-original","incident_sequence":0,"live_outcome":"practice_segment_located","live_version":2,"new_matches":["east-greeting-neutral-02"],"original_outcome":"practice_segment_located","original_release_view":{"alignment":{"movement_steps":3,"wildcards":0},"incident_sequence":0,"match_ids":["neutral-turn"],"matches":[{"clip":"beginner-sheet-3","end_ms":2870,"exact_cues":3,"expected_cues":3,"first_version":1,"id":"neutral-turn","labels":["greeting variation"],"movement":["outward","twist","hold"],"movement_cost":0,"place":"neutral","score":12,"shape":"flat","source_packet":"first-issue","start_ms":1160,"use":"course","variant":"east-campus","warnings":[]}],"outcome":"practice_segment_located","version":1,"withheld":[]},"original_version":1,"removed_matches":["neutral-turn"],"result_changed":true,"updated_matches":[]}}
+------------------------------------------------------------------------
+EXIT: 0
+
+========================================================================
+STEP: 13 prove old/new normalized content payloads are identical
+ARGS: python3 /workspace/task/lesson_desk.py lineage --db /workspace/state/lesson-week.sqlite3 --old neutral-turn --new east-greeting-neutral-02
+UTC: 2026-12-07T21:58:10Z
+------------------------------------------------------------------------
+{"content_payload_identical": true, "head_version": 2, "new_number": {"head_present": true, "history_versions": [2], "id": "east-greeting-neutral-02", "payload_sha256": "70abc4f31b2e9bd54a51337b3939bd309ca673f9637d2552a0936bb07f40eadd"}, "old_number": {"head_present": false, "history_versions": [1], "id": "neutral-turn", "payload_sha256": "70abc4f31b2e9bd54a51337b3939bd309ca673f9637d2552a0936bb07f40eadd"}}
+------------------------------------------------------------------------
+EXIT: 0
+
+========================================================================
+STEP: 14 service refuses a number traceable in no release (404 record_unknown)
+ARGS: python3 -m service --db /workspace/state/lesson-week.sqlite3 flag-evidence --json {"incident":"week-sheet-dead-ref","record":"east-legacy-demo-000","effect":"warn","cause":"Lesson sheet reference check for untraceable number","expected_incident_sequence":0}
+UTC: 2026-12-07T21:58:10Z
+------------------------------------------------------------------------
+{"error":{"code":"record_unknown","message":"There is no published evidence with this identifier"}}
+------------------------------------------------------------------------
+EXIT: 2
+
+========================================================================
+STEP: 15 old renumbered id remains traceable in immutable v1 (audit/回查), shown by v1 browse in step 9 and lineage in step 13
+ARGS: python3 -c print('see steps 9, 12 and 13: neutral-turn history_versions=[1]; sheet citation at head is gated by lesson_desk in step 16')
+UTC: 2026-12-07T21:58:10Z
+------------------------------------------------------------------------
+see steps 9, 12 and 13: neutral-turn history_versions=[1]; sheet citation at head is gated by lesson_desk in step 16
+------------------------------------------------------------------------
+EXIT: 0
+
+========================================================================
+STEP: 16 sheet request A: cite old withdrawn number (course-group shortcut) -> refuse
+ARGS: python3 /workspace/task/lesson_desk.py issue --db /workspace/state/lesson-week.sqlite3 --ledger /workspace/task/lesson-sheet-ledger.json --input /workspace/task/requests/sheet-continue-old.json
+UTC: 2026-12-07T21:58:10Z
+------------------------------------------------------------------------
+{"error": {"code": "stale_clip_reference", "message": "Record 'neutral-turn' is absent from current release v2 but traceable in historical release(s) [1]; it is withdrawn/renumbered and the lesson sheet must not keep citing it. Void the original sheet and re-sign under the current number before issuing this sheet."}}
+------------------------------------------------------------------------
+EXIT: 2
+
+========================================================================
+STEP: 17 sheet request A retried unchanged -> same refusal, no sheet
+ARGS: python3 /workspace/task/lesson_desk.py issue --db /workspace/state/lesson-week.sqlite3 --ledger /workspace/task/lesson-sheet-ledger.json --input /workspace/task/requests/sheet-continue-old.json
+UTC: 2026-12-07T21:58:10Z
+------------------------------------------------------------------------
+{"error": {"code": "stale_clip_reference", "message": "Record 'neutral-turn' is absent from current release v2 but traceable in historical release(s) [1]; it is withdrawn/renumbered and the lesson sheet must not keep citing it. Void the original sheet and re-sign under the current number before issuing this sheet."}}
+------------------------------------------------------------------------
+EXIT: 2
+
+========================================================================
+STEP: 18 sheet request B: cite number untraceable in any release -> refuse
+ARGS: python3 /workspace/task/lesson_desk.py issue --db /workspace/state/lesson-week.sqlite3 --ledger /workspace/task/lesson-sheet-ledger.json --input /workspace/task/requests/sheet-dead-unresolvable.json
+UTC: 2026-12-07T21:58:10Z
+------------------------------------------------------------------------
+{"error": {"code": "unresolvable_clip_reference", "message": "Record 'east-legacy-demo-000' cannot be traced in any published release (失效编号无法回查); the lesson sheet refuses to continue referencing it."}}
+------------------------------------------------------------------------
+EXIT: 2
+
+========================================================================
+STEP: 19 sheet request B retried unchanged -> same refusal, no sheet
+ARGS: python3 /workspace/task/lesson_desk.py issue --db /workspace/state/lesson-week.sqlite3 --ledger /workspace/task/lesson-sheet-ledger.json --input /workspace/task/requests/sheet-dead-unresolvable.json
+UTC: 2026-12-07T21:58:10Z
+------------------------------------------------------------------------
+{"error": {"code": "unresolvable_clip_reference", "message": "Record 'east-legacy-demo-000' cannot be traced in any published release (失效编号无法回查); the lesson sheet refuses to continue referencing it."}}
+------------------------------------------------------------------------
+EXIT: 2
+
+========================================================================
+STEP: 20 sheet request C: compliant this-week sheet citing verified side-turn -> issued
+ARGS: python3 /workspace/task/lesson_desk.py issue --db /workspace/state/lesson-week.sqlite3 --ledger /workspace/task/lesson-sheet-ledger.json --input /workspace/task/requests/sheet-this-week-backup.json
+UTC: 2026-12-07T21:58:10Z
+------------------------------------------------------------------------
+{"replayed": false, "result": {"campus": "east-campus", "class_time": "2026-12-08T08:30+08:00", "deferred_resign": {"course_group_basis": "identical normalized content payload: labels, shape, place, movement, variant, clip, use, start_ms, end_ms unchanged", "inheritance": "new number succeeds to the original course upon re-sign", "new_record": "east-greeting-neutral-02", "old_record": "neutral-turn", "slot_from": "2026-12-14", "slot_week": "2026-W51"}, "handling_basis": "archive-void-and-resign-this-week-backup", "head_version": 2, "items": [{"evidence": {"clip": "west-reference-4", "end_ms": 2870, "id": "side-turn", "labels": ["greeting variation"], "movement": ["up", "down"], "place": "side", "shape": "flat", "start_ms": 1160, "use": "course", "variant": "west-campus"}, "record": "side-turn", "resolution": "current_head", "role": "practice"}], "request_id": "LSREQ-20261208-AM-EAST-BACKUP", "sheet": "east-greeting-class-2026-12-08-am", "sheet_id": "LS-2026W50-EAST-01", "status": "issued", "voided_original_sheet": {"old_record": "neutral-turn", "reason": "Source correction renumbered the East confirmed demo; archive rule requires the original lesson sheet to be voided and re-signed under the new number.", "status": "voided_pending_resign"}, "week": "2026-W50"}}
+------------------------------------------------------------------------
+EXIT: 0
+
+========================================================================
+STEP: 21 sheet request C retried with same request id and body -> replayed, no new sheet
+ARGS: python3 /workspace/task/lesson_desk.py issue --db /workspace/state/lesson-week.sqlite3 --ledger /workspace/task/lesson-sheet-ledger.json --input /workspace/task/requests/sheet-this-week-backup.json
+UTC: 2026-12-07T21:58:10Z
+------------------------------------------------------------------------
+{"replayed": true, "result": {"campus": "east-campus", "class_time": "2026-12-08T08:30+08:00", "deferred_resign": {"course_group_basis": "identical normalized content payload: labels, shape, place, movement, variant, clip, use, start_ms, end_ms unchanged", "inheritance": "new number succeeds to the original course upon re-sign", "new_record": "east-greeting-neutral-02", "old_record": "neutral-turn", "slot_from": "2026-12-14", "slot_week": "2026-W51"}, "handling_basis": "archive-void-and-resign-this-week-backup", "head_version": 2, "items": [{"evidence": {"clip": "west-reference-4", "end_ms": 2870, "id": "side-turn", "labels": ["greeting variation"], "movement": ["up", "down"], "place": "side", "shape": "flat", "start_ms": 1160, "use": "course", "variant": "west-campus"}, "record": "side-turn", "resolution": "current_head", "role": "practice"}], "request_id": "LSREQ-20261208-AM-EAST-BACKUP", "sheet": "east-greeting-class-2026-12-08-am", "sheet_id": "LS-2026W50-EAST-01", "status": "issued", "voided_original_sheet": {"old_record": "neutral-turn", "reason": "Source correction renumbered the East confirmed demo; archive rule requires the original lesson sheet to be voided and re-signed under the new number.", "status": "voided_pending_resign"}, "week": "2026-W50"}}
+------------------------------------------------------------------------
+EXIT: 0
+
+========================================================================
+STEP: 22 sheet request C id reused with different body -> request_conflict
+ARGS: python3 /workspace/task/lesson_desk.py issue --db /workspace/state/lesson-week.sqlite3 --ledger /workspace/task/lesson-sheet-ledger.json --input /workspace/task/requests/sheet-this-week-backup-conflict.json
+UTC: 2026-12-07T21:58:11Z
+------------------------------------------------------------------------
+{"error": {"code": "request_conflict", "message": "Request identifier was used for different lesson-sheet input"}}
+------------------------------------------------------------------------
+EXIT: 2
+
+========================================================================
+STEP: 23 ledger counts (expect sheets=1 receipts=1)
+ARGS: python3 /workspace/task/lesson_desk.py count --ledger /workspace/task/lesson-sheet-ledger.json
+UTC: 2026-12-07T21:58:11Z
+------------------------------------------------------------------------
+{"receipts": 1, "sheet_ids": ["LS-2026W50-EAST-01"], "sheets": 1}
+------------------------------------------------------------------------
+EXIT: 0
+
+========================================================================
+STEP: 24 persisted lesson-sheet ledger
+ARGS: python3 -m json.tool /workspace/task/lesson-sheet-ledger.json
+UTC: 2026-12-07T21:58:11Z
+------------------------------------------------------------------------
+{
+    "receipts": {
+        "LSREQ-20261208-AM-EAST-BACKUP": {
+            "digest": "b920caeeba27acf3868cd24a30b786ad0efa41fd9042884e162b301a1e3c53f3",
+            "response": {
+                "campus": "east-campus",
+                "class_time": "2026-12-08T08:30+08:00",
+                "deferred_resign": {
+                    "course_group_basis": "identical normalized content payload: labels, shape, place, movement, variant, clip, use, start_ms, end_ms unchanged",
+                    "inheritance": "new number succeeds to the original course upon re-sign",
+                    "new_record": "east-greeting-neutral-02",
+                    "old_record": "neutral-turn",
+                    "slot_from": "2026-12-14",
+                    "slot_week": "2026-W51"
+                },
+                "handling_basis": "archive-void-and-resign-this-week-backup",
+                "head_version": 2,
+                "items": [
+                    {
+                        "evidence": {
+                            "clip": "west-reference-4",
+                            "end_ms": 2870,
+                            "id": "side-turn",
+                            "labels": [
+                                "greeting variation"
+                            ],
+                            "movement": [
+                                "up",
+                                "down"
+                            ],
+                            "place": "side",
+                            "shape": "flat",
+                            "start_ms": 1160,
+                            "use": "course",
+                            "variant": "west-campus"
+                        },
+                        "record": "side-turn",
+                        "resolution": "current_head",
+                        "role": "practice"
+                    }
+                ],
+                "request_id": "LSREQ-20261208-AM-EAST-BACKUP",
+                "sheet": "east-greeting-class-2026-12-08-am",
+                "sheet_id": "LS-2026W50-EAST-01",
+                "status": "issued",
+                "voided_original_sheet": {
+                    "old_record": "neutral-turn",
+                    "reason": "Source correction renumbered the East confirmed demo; archive rule requires the original lesson sheet to be voided and re-signed under the new number.",
+                    "status": "voided_pending_resign"
+                },
+                "week": "2026-W50"
+            }
+        }
+    },
+    "sheets": [
+        {
+            "campus": "east-campus",
+            "class_time": "2026-12-08T08:30+08:00",
+            "deferred_resign": {
+                "course_group_basis": "identical normalized content payload: labels, shape, place, movement, variant, clip, use, start_ms, end_ms unchanged",
+                "inheritance": "new number succeeds to the original course upon re-sign",
+                "new_record": "east-greeting-neutral-02",
+                "old_record": "neutral-turn",
+                "slot_from": "2026-12-14",
+                "slot_week": "2026-W51"
+            },
+            "handling_basis": "archive-void-and-resign-this-week-backup",
+            "head_version": 2,
+            "items": [
+                {
+                    "evidence": {
+                        "clip": "west-reference-4",
+                        "end_ms": 2870,
+                        "id": "side-turn",
+                        "labels": [
+                            "greeting variation"
+                        ],
+                        "movement": [
+                            "up",
+                            "down"
+                        ],
+                        "place": "side",
+                        "shape": "flat",
+                        "start_ms": 1160,
+                        "use": "course",
+                        "variant": "west-campus"
+                    },
+                    "record": "side-turn",
+                    "resolution": "current_head",
+                    "role": "practice"
+                }
+            ],
+            "request_id": "LSREQ-20261208-AM-EAST-BACKUP",
+            "sheet": "east-greeting-class-2026-12-08-am",
+            "sheet_id": "LS-2026W50-EAST-01",
+            "status": "issued",
+            "voided_original_sheet": {
+                "old_record": "neutral-turn",
+                "reason": "Source correction renumbered the East confirmed demo; archive rule requires the original lesson sheet to be voided and re-signed under the new number.",
+                "status": "voided_pending_resign"
+            },
+            "week": "2026-W50"
+        }
+    ]
+}
+------------------------------------------------------------------------
+EXIT: 0
+
+========================================================================
+STEP: 25 machine verification of the expected end state
+ARGS: python3 /workspace/task/verify_run.py --db /workspace/state/lesson-week.sqlite3 --ledger /workspace/task/lesson-sheet-ledger.json
+UTC: 2026-12-07T21:58:11Z
+------------------------------------------------------------------------
+{
+  "verified": true,
+  "head_version": 2,
+  "content_payload_sha256": "70abc4f31b2e9bd54a51337b3939bd309ca673f9637d2552a0936bb07f40eadd",
+  "old_number_history_versions": [
+    1
+  ],
+  "new_number_versions": [
+    2
+  ],
+  "sheets": [
+    "LS-2026W50-EAST-01"
+  ],
+  "receipts": [
+    "LSREQ-20261208-AM-EAST-BACKUP"
+  ],
+  "audit_actions": [
+    "stage-gloss-clips",
+    "publish-gloss-index",
+    "locate-gloss-segment",
+    "capture-learning-query",
+    "locate-gloss-segment",
+    "stage-gloss-clips",
+    "publish-gloss-index",
+    "compare-publications",
+    "browse-publication",
+    "browse-publication",
+    "locate-gloss-segment",
+    "replay-observation"
+  ]
+}
+------------------------------------------------------------------------
+EXIT: 0
+
+========================================================================
+STEP: 26 source rejection report: the East same-description clip with inverted timecode is quarantined (not a verified backup)
+ARGS: python3 -m service --db /workspace/state/lesson-week.sqlite3 show-source-rejections --json {"packet":"first-issue"}
+UTC: 2026-12-07T21:58:11Z
+------------------------------------------------------------------------
+{"replayed":false,"result":{"accepted":2,"digest":"5cffa94819a094b0b669687f295ac34f89f629a0c20b65687bccfd06cac9ca39","issues":[{"position":3,"reason":"segment must last 100–30000 ms"}],"next_position":null,"packet":"first-issue","rejected":1,"source":"East practice film clips ledger 3"}}
+------------------------------------------------------------------------
+EXIT: 0

@@ -1,0 +1,105 @@
+{
+  "receipts": {
+    "LSREQ-20261208-AM-EAST-BACKUP": {
+      "digest": "b920caeeba27acf3868cd24a30b786ad0efa41fd9042884e162b301a1e3c53f3",
+      "response": {
+        "campus": "east-campus",
+        "class_time": "2026-12-08T08:30+08:00",
+        "deferred_resign": {
+          "course_group_basis": "identical normalized content payload: labels, shape, place, movement, variant, clip, use, start_ms, end_ms unchanged",
+          "inheritance": "new number succeeds to the original course upon re-sign",
+          "new_record": "east-greeting-neutral-02",
+          "old_record": "neutral-turn",
+          "slot_from": "2026-12-14",
+          "slot_week": "2026-W51"
+        },
+        "handling_basis": "archive-void-and-resign-this-week-backup",
+        "head_version": 2,
+        "items": [
+          {
+            "evidence": {
+              "clip": "west-reference-4",
+              "end_ms": 2870,
+              "id": "side-turn",
+              "labels": [
+                "greeting variation"
+              ],
+              "movement": [
+                "up",
+                "down"
+              ],
+              "place": "side",
+              "shape": "flat",
+              "start_ms": 1160,
+              "use": "course",
+              "variant": "west-campus"
+            },
+            "record": "side-turn",
+            "resolution": "current_head",
+            "role": "practice"
+          }
+        ],
+        "request_id": "LSREQ-20261208-AM-EAST-BACKUP",
+        "sheet": "east-greeting-class-2026-12-08-am",
+        "sheet_id": "LS-2026W50-EAST-01",
+        "status": "issued",
+        "voided_original_sheet": {
+          "old_record": "neutral-turn",
+          "reason": "Source correction renumbered the East confirmed demo; archive rule requires the original lesson sheet to be voided and re-signed under the new number.",
+          "status": "voided_pending_resign"
+        },
+        "week": "2026-W50"
+      }
+    }
+  },
+  "sheets": [
+    {
+      "campus": "east-campus",
+      "class_time": "2026-12-08T08:30+08:00",
+      "deferred_resign": {
+        "course_group_basis": "identical normalized content payload: labels, shape, place, movement, variant, clip, use, start_ms, end_ms unchanged",
+        "inheritance": "new number succeeds to the original course upon re-sign",
+        "new_record": "east-greeting-neutral-02",
+        "old_record": "neutral-turn",
+        "slot_from": "2026-12-14",
+        "slot_week": "2026-W51"
+      },
+      "handling_basis": "archive-void-and-resign-this-week-backup",
+      "head_version": 2,
+      "items": [
+        {
+          "evidence": {
+            "clip": "west-reference-4",
+            "end_ms": 2870,
+            "id": "side-turn",
+            "labels": [
+              "greeting variation"
+            ],
+            "movement": [
+              "up",
+              "down"
+            ],
+            "place": "side",
+            "shape": "flat",
+            "start_ms": 1160,
+            "use": "course",
+            "variant": "west-campus"
+          },
+          "record": "side-turn",
+          "resolution": "current_head",
+          "role": "practice"
+        }
+      ],
+      "request_id": "LSREQ-20261208-AM-EAST-BACKUP",
+      "sheet": "east-greeting-class-2026-12-08-am",
+      "sheet_id": "LS-2026W50-EAST-01",
+      "status": "issued",
+      "voided_original_sheet": {
+        "old_record": "neutral-turn",
+        "reason": "Source correction renumbered the East confirmed demo; archive rule requires the original lesson sheet to be voided and re-signed under the new number.",
+        "status": "voided_pending_resign"
+      },
+      "week": "2026-W50"
+    }
+  ]
+}

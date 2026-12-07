@@ -1,0 +1,15 @@
+{
+  "request_id": "LSREQ-20261208-AM-EAST-BACKUP",
+  "sheet": "east-greeting-class-2026-12-08-am-CONFLICT",
+  "week": "2026-W50",
+  "campus": "east-campus",
+  "class_time": "2026-12-08T08:30+08:00",
+  "handling_basis": "archive-void-and-resign-this-week-backup",
+  "items": [
+    {
+      "role": "practice",
+      "record": "side-turn",
+      "instruction": "Same request id but a different payload - must be rejected as request_conflict."
+    }
+  ]
+}

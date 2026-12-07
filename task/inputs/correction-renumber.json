@@ -1,0 +1,28 @@
+{
+  "packet": "east-renumber-20261207",
+  "source": "Correction 2026-12-07: East confirmed demo renumbered, content unchanged, old number withdrawn",
+  "entries": [
+    {
+      "id": "neutral-turn",
+      "op": "withdraw"
+    },
+    {
+      "id": "east-greeting-neutral-02",
+      "labels": [
+        "greeting variation"
+      ],
+      "shape": "flat",
+      "place": "neutral",
+      "movement": [
+        "outward",
+        "twist",
+        "hold"
+      ],
+      "variant": "east-campus",
+      "clip": "beginner-sheet-3",
+      "use": "course",
+      "start_ms": 1160,
+      "end_ms": 2870
+    }
+  ]
+}

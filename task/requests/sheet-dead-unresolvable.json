@@ -1,0 +1,16 @@
+{
+  "request_id": "LSREQ-20261208-AM-EAST-DEAD-LEGACY",
+  "sheet": "east-greeting-class-2026-12-08-am",
+  "week": "2026-W50",
+  "campus": "east-campus",
+  "class_time": "2026-12-08T08:30+08:00",
+  "handling_basis": "reference-integrity-check",
+  "note": "Edge case: a cited number that has been invalidated and cannot be traced in any release.",
+  "items": [
+    {
+      "role": "main-demo",
+      "record": "east-legacy-demo-000",
+      "instruction": "Legacy number carried over from an old printed sheet"
+    }
+  ]
+}

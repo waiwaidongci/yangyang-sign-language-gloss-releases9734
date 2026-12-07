@@ -1,0 +1,28 @@
+{
+  "request_id": "LSREQ-20261208-AM-EAST-BACKUP",
+  "sheet": "east-greeting-class-2026-12-08-am",
+  "week": "2026-W50",
+  "campus": "east-campus",
+  "class_time": "2026-12-08T08:30+08:00",
+  "handling_basis": "archive-void-and-resign-this-week-backup",
+  "items": [
+    {
+      "role": "practice",
+      "record": "side-turn",
+      "instruction": "This week's required practice: verified greeting-variation segment, west-campus variant, flat/side, movement up->down, clip west-reference-4, 1160-2870 ms. Brief students on the regional difference from the East neutral outward-twist-hold demo."
+    }
+  ],
+  "voided_original_sheet": {
+    "old_record": "neutral-turn",
+    "status": "voided_pending_resign",
+    "reason": "Source correction renumbered the East confirmed demo; archive rule requires the original lesson sheet to be voided and re-signed under the new number."
+  },
+  "deferred_resign": {
+    "slot_week": "2026-W51",
+    "slot_from": "2026-12-14",
+    "old_record": "neutral-turn",
+    "new_record": "east-greeting-neutral-02",
+    "course_group_basis": "identical normalized content payload: labels, shape, place, movement, variant, clip, use, start_ms, end_ms unchanged",
+    "inheritance": "new number succeeds to the original course upon re-sign"
+  }
+}

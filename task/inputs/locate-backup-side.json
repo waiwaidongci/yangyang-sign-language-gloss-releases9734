@@ -1,0 +1,11 @@
+{
+  "gloss": "Greeting variation",
+  "shape": "flat",
+  "place": "side",
+  "movement": [
+    "up",
+    "down"
+  ],
+  "variant": "west-campus",
+  "use": "course"
+}

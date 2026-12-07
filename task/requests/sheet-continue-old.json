@@ -1,0 +1,16 @@
+{
+  "request_id": "LSREQ-20261208-AM-EAST-CONT-OLD",
+  "sheet": "east-greeting-class-2026-12-08-am",
+  "week": "2026-W50",
+  "campus": "east-campus",
+  "class_time": "2026-12-08T08:30+08:00",
+  "handling_basis": "course-group-inheritance",
+  "note": "Attempt to continue the original course on the existing sheet by citing the old withdrawn number under the same-content new-number rule.",
+  "items": [
+    {
+      "role": "main-demo",
+      "record": "neutral-turn",
+      "instruction": "East confirmed greeting-variation demo (old number on the original lesson sheet)"
+    }
+  ]
+}

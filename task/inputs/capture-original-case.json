@@ -1,0 +1,15 @@
+{
+  "case": "east-demo-neutral-original",
+  "query": {
+    "gloss": "Greeting variation",
+    "shape": "flat",
+    "place": "neutral",
+    "movement": [
+      "outward",
+      "twist",
+      "hold"
+    ],
+    "variant": "east-campus",
+    "use": "course"
+  }
+}
